@@ -1,0 +1,398 @@
+<!-- ===================================================================== -->
+<!-- GUIA DO ARQUIVO                                                        -->
+<!-- Este arquivo contém a estrutura HTML do site Sol & Mar.                 -->
+<!-- O HTML organiza o conteúdo; style.css controla a aparência;             -->
+<!-- script.js controla as ações, a navegação entre telas e os cálculos.     -->
+<!-- Os atributos id são pontos de referência usados pelo JavaScript.       -->
+<!-- As classes (class) são usadas principalmente para estilização no CSS.  -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Texto exibido na aba do navegador. -->
+  <title>Sol &amp; Mar | Excursões e Viagens para Praia</title>
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+
+  <header>
+    <div class="logo" id="logo-home">
+      🏖️ Sol &amp; Mar Viagens
+    </div>
+    <!-- Agrupa os controles de navegação e sessão do usuário. -->
+    <nav>
+      <!-- Etiqueta que mostra "Olá, Nome!" quando o usuário faz login (começa oculta) -->
+      <span id="user-greeting" class="user-badge"></span>
+
+      <!-- Botão que exibe a tela inicial de boas-vindas -->
+      <button type="button" id="nav-home-btn" class="btn btn-outline">Início</button>
+
+      <!-- Botão que abre a tela de Login e Cadastro -->
+      <button type="button" id="nav-auth-btn" class="btn btn-primary">Entrar / Cadastrar</button>
+
+      <!-- Botão para encerrar a sessão do usuário (começa oculto e aparece após o login) -->
+      <button type="button" id="nav-logout-btn" class="btn btn-outline" style="display:none;">Sair</button>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- TELA 1: INICIAL DE BOAS-VINDAS E TITULOS DOS PACOTES                  -->
+  <!-- A classe "active" faz esta tela aparecer primeiro ao abrir o site     -->
+  <!-- ===================================================================== -->
+
+
+  <!-- TELA INICIAL: screen identifica uma tela; active indica que ela começa visível. -->
+  <main id="home-screen" class="screen active">
+
+    <!-- Banner principal (Hero) de boas-vindas -->
+    <!-- HERO: área de destaque com título, apresentação e ações principais. -->
+
+    <section class="hero">
+      
+      <!-- Título principal da página inicial. -->
+      <h1>Seu próximo destino é o paraíso!</h1>
+
+      <!--Titulo abaixo falando sobre os pacotes-->
+
+      <p>
+        Pacotes completos de bate-volta e fins de semana para as praias mais incríveis do litoral. 
+        Transporte executivo, pousadas pé na areia e guias credenciados.
+      </p>
+      <!-- Botões principais de chamada para ação (Call to Action) -->
+      <!-- Agrupa os botões/links em destaque do banner. -->
+      <div class="hero-actions">
+        
+        <!-- Botão que abre diretamente o formulário de inscrição na viagem -->
+        <button type="button" id="hero-book-btn" class="btn btn-primary">
+          ✍️ Fazer Inscrição Agora
+        </button>
+
+        <!-- Botão que quando clicado desce diretamente para datas e valores -->
+        <a href="#pacotes" class="btn btn-outline">Ver Datas e Valores</a>
+      </div>
+    </section>
+
+
+    <!-- ÁREA DE SUBTITULO NO SITE. -->
+    <div class="container" id="pacotes">
+
+      <!-- Introdução do subtitulo no site -->
+      <div class="section-title">
+        <h2>Próximas Saídas Confirmadas (Temporada 2026/2027)</h2>
+        <p>Escolha seu pacote favorito e garanta sua vaga com entrada facilitada.</p>
+      </div>
+
+  
+      <!-- Grade que organiza os cartões de viagem; o CSS controla a responsividade. -->
+      <div class="packages-grid">
+
+        <!-- CARTÃO 1: UBATUBA -->
+        <!-- Cada article.card representa um pacote de viagem independente. -->
+
+        <article class="card">
+          <!-- Imagem de fundo do destino com etiquetas de data e vagas -->
+       
+          <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80');">
+            <span class="badge-date">📅 19 a 21 Dez 2026</span>
+            <span class="badge-spots">🔥 8 vagas restantes</span>
+          </div>
+          <!-- Conteúdo textual e informações do pacote. -->
+          <div class="card-body">
+            <h3>Ubatuba — Litoral Norte (SP)</h3>
+
+            <!-- Lista de itens inclusos no pacote -->
+            <!-- Lista dos serviços incluídos no pacote. -->
+
+            <ul class="card-features">
+              <li>🚌 Ônibus semi-leito com ar-condicionado</li>
+              <li>🏨 2 diárias em pousada com café da manhã</li>
+              <li>🚤 Passeio de escuna pela Ilha Anchieta</li>
+              <li>🛡️ Seguro viagem e guia acompanhante</li>
+            </ul>
+            <!-- Rodapé do cartão com valor e botão de inscrição -->
+            <div class="price-box">
+              <div class="price">
+                <small>À vista ou 6x sem juros</small>
+                <strong>R$ 589,00</strong>
+              </div>
+              <!-- O atributo data-price="589" informa ao JavaScript qual pacote pré-selecionar -->
+              <button type="button" class="btn btn-primary btn-book-pkg" data-price="589">
+                Inscrever-se
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARTÃO 2: ARRAIAL DO CABO -->
+        <article class="card">
+          <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80');">
+            <span class="badge-date">📅 15 a 18 Jan 2027</span>
+            <span class="badge-spots">✨ 12 vagas restantes</span>
+          </div>
+          <div class="card-body">
+            <h3>Arraial do Cabo — Caribe Brasileiro (RJ)</h3>
+            <ul class="card-features">
+              <li>🚌 Transporte executivo leito-turismo</li>
+              <li>🏨 3 diárias próximas à Praia Grande</li>
+              <li>⛵ Passeio de barco com parada nas Prainhas</li>
+              <li>📸 Fotos subaquáticas inclusas no pacote</li>
+            </ul>
+            <div class="price-box">
+              <div class="price">
+                <small>À vista ou 10x sem juros</small>
+                <strong>R$ 890,00</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-book-pkg" data-price="890">
+                Inscrever-se
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARTÃO 3: ILHABELA -->
+        <article class="card">
+          <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=800&q=80');">
+            <span class="badge-date">📅 06 a 09 Fev 2027 (Carnaval)</span>
+            <span class="badge-spots">⚡ Últimas 5 vagas</span>
+          </div>
+          <div class="card-body">
+            <h3>Ilhabela — Cachoeiras e Praias (SP)</h3>
+            <ul class="card-features">
+              <li>🚌 Transporte + travessia de balsa inclusa</li>
+              <li>🏨 3 diárias com piscina e café colonial</li>
+              <li>🚙 Passeio de jipe 4x4 até Castelhanos</li>
+              <li>🍹 Kit boas-vindas exclusivo Sol &amp; Mar</li>
+            </ul>
+            <div class="price-box">
+              <div class="price">
+                <small>À vista ou 10x sem juros</small>
+                <strong>R$ 1.150,00</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-book-pkg" data-price="1150">
+                Inscrever-se
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Seção de diferenciais / benefícios da agência -->
+      <div class="benefits">
+
+        <!-- Um benefício da agência; este bloco é repetido para cada diferencial. -->
+        <div class="benefit-item">
+          <div class="benefit-icon">💳</div>
+          <h4>Pagamento Facilitado</h4>
+          <p>Parcele no cartão em até 10x ou pague via PIX com 5% de desconto extra.</p>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">🚌</div>
+          <h4>Embarque Seguro</h4>
+          <p>Pontos de embarque estratégicos com monitoramento 24h.</p>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">👶</div>
+          <h4>Desconto Família</h4>
+          <p>Crianças até 5 anos viajando no colo não pagam.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- TELA 2: LOGIN E CADASTRO DE USUÁRIO                                   -->
+  <!-- Começa oculta (sem a classe "active") e abre ao clicar no menu        -->
+  <!-- ===================================================================== -->
+  <!-- TELA DE AUTENTICAÇÃO: login e criação de conta; fica oculta até ser ativada. -->
+
+  <section id="auth-screen" class="screen">
+    <!-- Limita a largura do formulário e mantém seu conteúdo organizado. -->
+    <div class="form-wrapper">
+      <!-- Abas superiores para alternar entre o formulário de Login e o de Cadastro -->
+      <!-- Abas para alternar entre login e cadastro. -->
+
+      <div class="tabs">
+        <button type="button" id="tab-login" class="tab-btn active">Entrar (Login)</button>
+        <button type="button" id="tab-register" class="tab-btn">Criar Cadastro</button>
+      </div>
+
+      <!-- Caixa de alerta dinâmico usada pelo JavaScript para exibir mensagens de sucesso ou erro -->
+      <!-- O JavaScript pode inserir aqui mensagens de validação, erro ou sucesso. -->
+      <div id="auth-alert" class="alert"></div>
+
+      <!-- FORMULÁRIO DE LOGIN -->
+      <!-- FORMULÁRIO DE LOGIN: required impede o envio se os campos estiverem vazios. -->
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email">E-mail cadastrado</label>
+
+          <!-- type=email ativa a validação básica de formato de e-mail do navegador. -->
+          <input type="email" id="login-email" placeholder="seuemail@exemplo.com" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Senha</label>
+          <!-- type=password oculta os caracteres digitados na tela. -->
+
+          <input type="password" id="login-password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-secondary btn-full">Acessar Minha Conta</button>
+      </form>
+
+      <!-- FORMULÁRIO DE CADASTRO (começa oculto com display:none) -->
+      <!-- FORMULÁRIO DE CADASTRO: começa escondido; o JavaScript pode exibi-lo ao trocar de aba. -->
+
+      <form id="register-form" style="display:none;">
+        <div class="form-group">
+          <label for="reg-name">Nome completo</label>
+          <input type="text" id="reg-name" placeholder="Ex: Mariana Silva" required />
+        </div>
+
+        <!-- Linha com duas colunas em telas grandes e uma coluna no celular -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-phone">WhatsApp</label>
+
+            <!-- type=tel indica que o campo recebe um telefone; não aplica máscara automaticamente. -->
+            <input type="tel" id="reg-phone" placeholder="(11) 99999-9999" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-cpf">CPF</label>
+
+            <!-- Campo de CPF em texto; a validação específica do CPF depende de código adicional. -->
+            <input type="text" id="reg-cpf" placeholder="000.000.000-00" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">E-mail</label>
+          <input type="email" id="reg-email" placeholder="seuemail@exemplo.com" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Crie uma senha</label>
+
+          <!-- minlength exige ao menos 6 caracteres no navegador. -->
+          <input type="password" id="reg-password" placeholder="Mínimo 6 caracteres" minlength="6" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Concluir Cadastro</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TELINHA 3: FORMULÁRIO DE INSCRIÇÃO NA VIAGEM                             -->
+  <!-- ===================================================================== -->
+  <!-- TELA DE INSCRIÇÃO: reúne os dados necessários para solicitar uma vaga na excursão. -->
+  <section id="booking-screen" class="screen">
+
+    <!-- Variante mais larga do formulário para acomodar campos em duas colunas. -->
+    <div class="form-wrapper form-wrapper-wide">
+      <h2 class="form-title">🏖️ Ficha de Inscrição — Viagem</h2>
+      <p class="form-subtitle">
+        Preencha os dados abaixo para reservar sua vaga na excursão.
+      </p>
+
+      <!-- Alerta dinâmico exibido após confirmar a inscrição -->
+      <!-- Área para mensagens de confirmação ou de erro da inscrição. -->
+
+      <div id="booking-alert" class="alert"></div>
+
+      <!-- Formulário principal de reserva; o JavaScript trata o evento de envio. -->
+      <form id="booking-form">
+
+        <!-- Seletor do destino e data (o atributo value guarda o preço unitário do pacote) -->
+        <div class="form-group">
+          <label for="book-package">Destino e Data da Viagem</label>
+
+          <!-- Cada value corresponde ao preço por pessoa e pode ser usado nos cálculos. -->
+          <select id="book-package" required>
+            <option value="589">Ubatuba (SP) — 19 a 21 Dez 2026 — R$ 589,00 / pessoa</option>
+            <option value="890">Arraial do Cabo (RJ) — 15 a 18 Jan 2027 — R$ 890,00 / pessoa</option>
+            <option value="1150">Ilhabela Carnaval (SP) — 06 a 09 Fev 2027 — R$ 1.150,00 / pessoa</option>
+          </select>
+        </div>
+
+        <!-- Dados do passageiro principal (preenchidos automaticamente se estiver logado) -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="book-name">Nome do Passageiro Principal</label>
+            <input type="text" id="book-name" required />
+          </div>
+          <div class="form-group">
+            <label for="book-phone">WhatsApp para Contato</label>
+            <input type="tel" id="book-phone" placeholder="(11) 99999-9999" required />
+          </div>
+        </div>
+
+        <!-- Quantidade de passageiros e ponto de embarque -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="book-guests">Quantidade de Pessoas</label>
+
+            <!-- Permite de 1 a 10 passageiros; começa com 1 selecionado. -->
+            <input type="number" id="book-guests" min="1" max="10" value="1" required />
+          </div>
+          <div class="form-group">
+            <label for="book-boarding">Local de Embarque</label>
+            <select id="book-boarding" required>
+              <option value="Terminal Barra Funda - 22h00">Terminal Barra Funda - 22h00</option>
+              <option value="Metrô Tatuapé - 22h45">Metrô Tatuapé - 22h45</option>
+              <option value="Rodoviária Campinas - 20h30">Rodoviária Campinas - 20h30</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Escolha da forma de pagamento (PIX aplica 5% de desconto automático) -->
+        <div class="form-group">
+          <label for="book-payment">Forma de Pagamento</label>
+
+          <!-- O valor da opção escolhida identifica a forma de pagamento no JavaScript. -->
+          <select id="book-payment" required>
+            <option value="pix">PIX (5% de desconto à vista)</option>
+            <option value="credit">Cartão de Crédito (até 10x sem juros)</option>
+            <option value="boleto">Boleto Bancário (entrada de 30% + parcelas)</option>
+          </select>
+        </div>
+
+        <!-- Campo opcional de observações -->
+        <div class="form-group">
+          <label for="book-notes">Observações (opcional)</label>
+
+          <!-- Campo livre e opcional para observações do passageiro. -->
+          <textarea id="book-notes" rows="2" placeholder="Ex: Viajo com criança de 4 anos, preferência por poltrona na frente..."></textarea>
+        </div>
+
+  
+        <!-- RESUMO: elementos com ids próprios podem ser atualizados pelo JavaScript. -->
+        <div class="summary-box">
+          <p><strong>Resumo da Reserva:</strong></p>
+          <p id="summary-detail">1 passageiro • Pagamento via PIX (5% OFF)</p>
+
+          <!-- Total estimado da reserva; pode mudar conforme pacote, quantidade e pagamento. -->
+          <div class="total-highlight" id="summary-total">Total: R$ 559,55</div>
+        </div>
+
+        <!-- Botões de voltar ou concluir a inscrição -->
+        <div class="form-actions">
+          <button type="button" id="btn-back-home" class="btn btn-secondary">← Voltar</button>
+          <button type="submit" class="btn btn-primary btn-grow">Confirmar Minha Inscrição ✅</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Sol &amp; Mar Viagens e Turismo • Cadastur 00.000.000/0001-00 • Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="script.js"></script>
+<!-- Fim do conteúdo visível da página. -->
+</body>
+<!-- Fim do documento HTML. -->
+</html>
